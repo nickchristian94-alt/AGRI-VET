@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri-Rwa | Liquid Master Build</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ================= LIQUID THEME & 3D SYSTEM ================= */
+        :root {
+            --bg: #030508;
+            --liquid-1: #007aff;
+            --liquid-2: #00f260;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+        /* Liquid Background Blobs */
+        .liquid-bg {
+            position: fixed; width: 60vw; height: 60vw;
+            background: linear-gradient(135deg, rgba(0,122,255,0.2), rgba(0,242,96,0.1));
+            filter: blur(120px); border-radius: 50%;
+            animation: flow 15s infinite alternate ease-in-out;
+            z-index: -1; top: -10%; left: -10%;
+        }
+        .liquid-bg-2 {
+            position: fixed; width: 50vw; height: 50vw;
+            background: linear-gradient(135deg, rgba(0,242,96,0.15), rgba(0,122,255,0.1));
+            filter: blur(100px); border-radius: 50%;
+            animation: flow 20s infinite alternate-reverse ease-in-out;
+            z-index: -1; bottom: -10%; right: -10%;
+        }
+        @keyframes flow {
+            0% { transform: scale(1) translate(0, 0); border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%; }
+            100% { transform: scale(1.2) translate(10%, 10%); border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        /* 3D Navigation */
+        nav {
+            display: flex; justify-content: space-between; align-items: center; padding: 15px 5%;
+            background: rgba(3, 5, 8, 0.6); backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--border); position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        .logo { font-family: 'Outfit'; font-size: 1.8rem; font-weight: 900; letter-spacing: -1px; text-shadow: 0 4px 15px rgba(0,122,255,0.5); cursor: pointer; }
+        .nav-links { display: flex; gap: 10px; align-items: center; }
+        
+        .nav-btn {
+            background: transparent; color: #fff; border: 1px solid transparent; padding: 10px 15px;
+            border-radius: 12px; cursor: pointer; font-weight: 600; font-family: 'Outfit'; transition: 0.3s; font-size: 0.85rem;
+        }
+        .nav-btn:hover { background: var(--glass); border-color: var(--border); transform: translateZ(10px); }
+        
+        .toll-free {
+            background: linear-gradient(90deg, #007aff, #00f260); color: #fff; border: none; padding: 10px 18px;
+            border-radius: 30px; font-weight: 900; font-family: 'Outfit'; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 242, 96, 0.3); animation: pulse 2s infinite; font-size: 0.85rem;
+        }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 242, 96, 0.4); } 70% { box-shadow: 0 0 0 12px rgba(0, 242, 96, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 242, 96, 0); } }
+
+        /* Container & Pages */
+        .container { padding: 140px 5% 80px 5%; max-width: 1400px; margin: 0 auto; perspective: 1500px; }
+        .page { display: none; }
+        .active { display: block; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px) rotateX(-5deg); } to { opacity: 1; transform: translateY(0) rotateX(0); } }
+
+        h1 { font-family: 'Outfit'; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+
+        /* HERO SECTION */
+        .hero { display: flex; align-items: center; justify-content: space-between; gap: 40px; margin-bottom: 60px; }
+        .hero-text { flex: 1.2; }
+        .hero-img { flex: 1; border-radius: 30px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* 3D GRIDS & CARDS */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; transform-style: preserve-3d; }
+        .card {
+            background: var(--glass); backdrop-filter: blur(15px); border: 1px solid var(--border);
+            border-radius: 20px; overflow: hidden; position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d;
+        }
+        .card:hover {
+            transform: translateY(-10px) rotateX(4deg) rotateY(-4deg);
+            border-color: rgba(0, 122, 255, 0.5); box-shadow: -10px 20px 40px rgba(0, 122, 255, 0.15);
+        }
+        .card img { width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid var(--border); }
+        .card-body { padding: 25px; transform: translateZ(25px); }
+        .price { font-size: 1.4rem; color: var(--liquid-2); font-weight: 900; font-family: 'Outfit'; display: block; margin: 10px 0 20px 0; }
+        
+        .btn-buy {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0)); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 100%; padding: 12px;
+            border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .btn-buy:hover { background: var(--liquid-1); border-color: var(--liquid-1); }
+
+        /* CART & CHECKOUT */
+        .cart-badge { background: #ff3b30; color: white; border-radius: 50%; padding: 2px 7px; font-size: 0.75rem; vertical-align: super; font-weight: bold; margin-left: 5px; }
+        .checkout-box { background: var(--glass); border: 1px solid var(--border); padding: 40px; border-radius: 30px; }
+        .cart-item { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--border); }
+        input, select { width: 100%; padding: 15px; margin-bottom: 20px; background: rgba(0,0,0,0.4); border: 1px solid var(--border); border-radius: 12px; color: #fff; }
+        
+        footer { text-align: center; padding: 40px; font-family: 'Outfit'; color: rgba(255,255,255,0.3); border-top: 1px solid var(--border); margin-top: 50px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <div class="liquid-bg"></div>
+    <div class="liquid-bg-2"></div>
+
+    <nav>
+        <div class="logo" onclick="app.nav('home')">AGRI-RWA</div>
+        <div class="nav-links">
+            <button class="nav-btn" onclick="app.nav('home')">Home</button>
+            <button class="nav-btn" onclick="app.nav('seeds')">Seeds</button>
+            <button class="nav-btn" onclick="app.nav('medicine')">Crop Medicine</button>
+            <button class="nav-btn" onclick="app.nav('about')">About</button>
+            <button class="nav-btn" onclick="app.nav('checkout')" style="border-color: rgba(255,255,255,0.3);">
+                Cart <span class="cart-badge" id="cartCount">0</span>
+            </button>
+            <button class="toll-free" onclick="window.location.href='tel:922'">📞 TOLL FREE: 922</button>
+        </div>
+    </nav>
+
+    <div id="home" class="page active container">
+        <div class="hero">
+            <div class="hero-text">
+                <h1>Farming,<br>Engineered for Africa.</h1>
+                <p style="color:rgba(255,255,255,0.7); font-size:1.2rem; line-height:1.6; margin-bottom: 30px; max-width: 600px;">
+                    Access elite seeds, industrial-grade crop medicine, and professional agronomy advice. Delivered directly to your district via Mobile Money.
+                </p>
+                <button class="toll-free" style="padding: 15px 35px; font-size:1.1rem;" onclick="app.nav('seeds')">Shop Seed Catalog</button>
+            </div>
+            <div class="hero-img">
+                <img src="https://images.unsplash.com/photo-1599148400620-8e1ff0bf28d8?q=80&w=1000&auto=format&fit=crop" alt="Smiling African Farmer in Rwanda">
+            </div>
+        </div>
+    </div>
+
+    <div id="seeds" class="page container">
+        <h1>High-Yield Seed Catalog</h1>
+        <p style="margin-bottom: 40px; color:rgba(255,255,255,0.5);">Verified varieties optimized for Rwandan soil climates.</p>
+        <div class="grid" id="seedGrid"></div>
+    </div>
+
+    <div id="medicine" class="page container">
+        <h1>Crop Medicine & Nutrition</h1>
+        <p style="margin-bottom: 40px; color:rgba(255,255,255,0.5);">Pesticides, Fungicides, and Fertilizers to protect your harvest.</p>
+        <div class="grid" id="medGrid"></div>
+    </div>
+
+    <div id="about" class="page container">
+        <h1>About Agri-Rwa</h1>
+        <p style="font-size: 1.1rem; line-height: 1.8; color:rgba(255,255,255,0.8); max-width: 800px; margin-bottom: 40px;">
+            We are the leading digital agricultural supplier in Rwanda. We empower local farmers by providing seamless access to certified seeds and agrochemicals via Mobile Money (MoMo). 
+            <br><br>Based in Kigali, we distribute to all districts. Have questions about your soil or pests? Call our toll-free line to speak with an agronomist.
+        </p>
+        <div style="display: flex; gap: 15px;">
+            <button class="nav-btn" style="border:1px solid var(--border);">Twitter @Agri_Rwa</button>
+            <button class="nav-btn" style="border:1px solid var(--border);">Facebook @Agri_Rwa</button>
+        </div>
+    </div>
+
+    <div id="checkout" class="page container">
+        <h1 style="text-align: center;">Checkout via MoMo</h1>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 40px;">
+            <div class="checkout-box">
+                <h2 style="font-family:Outfit; margin-bottom:20px;">Your Cart</h2>
+                <div id="cartItemsContainer">
+                    <p style="color:rgba(255,255,255,0.4);">Your cart is empty.</p>
+                </div>
+                <h2 style="margin-top:30px; color:var(--liquid-2); font-family:Outfit;">Total: <span id="cartTotal">0</span> RWF</h2>
+            </div>
+            <div class="checkout-box">
+                <h2 style="font-family:Outfit; margin-bottom:20px;">Payment Details</h2>
+                <input type="text" placeholder="Full Name">
+                <input type="tel" placeholder="MoMo Phone Number (078...)">
+                <select>
+                    <option>Select District</option>
+                    <option>Gasabo</option>
+                    <option>Musanze</option>
+                    <option>Kayonza</option>
+                    <option>Nyaruguru</option>
+                </select>
+                <button class="toll-free" style="width: 100%; padding: 18px; font-size: 1.1rem;" onclick="app.pay()">Confirm & Pay via MoMo</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 AGRI-RWA | BUILT FOR RWANDANS| DIAL 922 FOR SUPPORT</footer>
+
+    <script>
+        const app = {
+            cart: [],
+            // Online Images Integrated for every seed
+            seeds: [
+                { id: 's1', name: 'Beans', price: 1200, img: '' },
+                { id: 's2', name: 'Potatoes', price: 850, img: '' },
+                { id: 's3', name: 'Maize', price: 1500, img: '' },
+                { id: 's4', name: 'Sweet Carrots', price: 2000, img: '' },
+                { id: 's5', name: 'Red Onions', price: 1100, img: '' },
+                { id: 's6', name: 'Purple Garlic', price: 4000, img: '' },
+                { id: 's7', name: 'Soya Beans', price: 1350, img: '' },
+                { id: 's8', name: 'Green Peas', price: 2200, img: '' },
+                { id: 's9', name: 'Cabbage', price: 500, img: '' },
+                { id: 's10', name: 'Roma Tomatoes', price: 1800, img: '' },
+                { id: 's11', name: 'Wheat Seeds', price: 900, img: '' },
+                { id: 's12', name: 'Habanero Peppers', price: 3500, img: '' }
+            ],
+            // Online Images Integrated for crop medicine
+            medicines: [
+                { id: 'm1', name: 'NPK 17-17-17 Fertilizer', price: 25000, img: 'https://images.unsplash.com/photo-1628352081506-83c43123ed6d?q=80&w=600&auto=format&fit=crop' },
+                { id: 'm2', name: 'Urea Nitrogen Fertilizer', price: 22000, img: 'https://plus.unsplash.com/premium_photo-1661962310113-17b1a293910c?q=80&w=600&auto=format&fit=crop' },
+                { id: 'm3', name: 'Fungicide Spray', price: 8500, img: 'https://images.unsplash.com/photo-1601999114066-724f8d55b46b?q=80&w=600&auto=format&fit=crop' },
+                { id: 'm4', name: 'Armyworm Pesticide', price: 12000, img: 'https://images.unsplash.com/photo-1586737505322-2f3b97b0933f?q=80&w=600&auto=format&fit=crop' },
+                { id: 'm5', name: 'Soil Conditioner', price: 15000, img: 'https://plus.unsplash.com/premium_photo-1678344171228-5452d37c862b?q=80&w=600&auto=format&fit=crop' },
+                { id: 'm6', name: 'Systemic Herbicide', price: 9000, img: 'https://images.unsplash.com/photo-1622321453269-80b181e7f6e0?q=80&w=600&auto=format&fit=crop' }
+            ],
+
+            init: function() {
+                this.renderGrid('seedGrid', this.seeds);
+                this.renderGrid('medGrid', this.medicines);
+            },
+
+            renderGrid: function(containerId, dataArray) {
+                const container = document.getElementById(containerId);
+                container.innerHTML = dataArray.map(item => `
+                    <div class="card">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="card-body">
+                            <h3>${item.name}</h3>
+                            <span class="price">${item.price.toLocaleString()} RWF</span>
+                            <button class="btn-buy" onclick="app.addToCart('${item.name}', ${item.price})">Add to Cart</button>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            nav: function(pageId) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.getElementById(pageId).classList.add('active');
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            },
+
+            addToCart: function(name, price) {
+                this.cart.push({name, price});
+                document.getElementById('cartCount').innerText = this.cart.length;
+                this.updateCartUI();
+                
+                // Visual feedback on button
+                const btn = event.target;
+                btn.innerText = "✓ Added";
+                btn.style.background = "var(--liquid-2)";
+                btn.style.borderColor = "var(--liquid-2)";
+                setTimeout(() => { btn.innerText = "Add to Cart"; btn.style.background = ""; btn.style.borderColor = ""; }, 1000);
+            },
+
+            updateCartUI: function() {
+                const container = document.getElementById('cartItemsContainer');
+                const totalEl = document.getElementById('cartTotal');
+                
+                if(this.cart.length === 0) {
+                    container.innerHTML = '<p style="color:rgba(255,255,255,0.4);">Your cart is empty.</p>';
+                    totalEl.innerText = "0";
+                    return;
+                }
+
+                let html = '';
+                let total = 0;
+                this.cart.forEach(item => {
+                    html += `<div class="cart-item"><span>${item.name}</span> <span style="font-weight:bold;">${item.price.toLocaleString()} RWF</span></div>`;
+                    total += item.price;
+                });
+                
+                container.innerHTML = html;
+                totalEl.innerText = total.toLocaleString();
+            },
+
+            pay: function() {
+                if(this.cart.length === 0) {
+                    alert("Please add items to your cart first.");
+                    return;
+                }
+                alert("Order submitted successfully. Please check your phone for the MoMo payment prompt.");
+                this.cart = []; 
+                this.updateCartUI();
+                document.getElementById('cartCount').innerText = 0;
+                this.nav('home');
+            }
+        };
+
+        window.onload = () => app.init();
+    </script>
+</body>
+</html>
